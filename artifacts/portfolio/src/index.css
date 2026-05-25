@@ -70,58 +70,59 @@
 }
 
 :root {
-  --background: 240 17% 3%;
-  --foreground: 0 0% 100%;
-  --border: 190 100% 20%;
-  --input: 190 100% 20%;
-  --ring: 190 100% 50%;
-  
-  --card: 240 20% 5%;
-  --card-foreground: 0 0% 100%;
-  --card-border: 190 100% 20%;
-  
-  --popover: 240 20% 5%;
-  --popover-foreground: 0 0% 100%;
-  --popover-border: 190 100% 20%;
-  
-  --primary: 190 100% 50%;
-  --primary-foreground: 240 17% 3%;
-  
-  --secondary: 190 100% 20%;
-  --secondary-foreground: 0 0% 100%;
-  
-  --muted: 240 20% 10%;
-  --muted-foreground: 215 20% 65%;
-  
-  --accent: 190 100% 50%;
-  --accent-foreground: 240 17% 3%;
-  
+  /* Light theme */
+  --background: 210 20% 96%;
+  --foreground: 220 20% 10%;
+  --border: 190 60% 60%;
+  --input: 190 60% 60%;
+  --ring: 190 100% 35%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 220 20% 10%;
+  --card-border: 190 60% 70%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 220 20% 10%;
+  --popover-border: 190 60% 70%;
+
+  --primary: 190 100% 35%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 190 60% 88%;
+  --secondary-foreground: 190 100% 20%;
+
+  --muted: 210 20% 90%;
+  --muted-foreground: 215 15% 45%;
+
+  --accent: 190 100% 35%;
+  --accent-foreground: 0 0% 100%;
+
   --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 100%;
 
-  --chart-1: 190 100% 50%;
-  --chart-2: 210 100% 50%;
-  --chart-3: 230 100% 50%;
+  --chart-1: 190 100% 35%;
+  --chart-2: 210 100% 40%;
+  --chart-3: 230 100% 45%;
   --chart-4: 250 100% 50%;
   --chart-5: 270 100% 50%;
 
-  --sidebar: 240 20% 5%;
-  --sidebar-foreground: 0 0% 100%;
-  --sidebar-border: 190 100% 20%;
-  --sidebar-primary: 190 100% 50%;
+  --sidebar: 0 0% 100%;
+  --sidebar-foreground: 220 20% 10%;
+  --sidebar-border: 190 60% 70%;
+  --sidebar-primary: 190 100% 35%;
   --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 190 100% 20%;
-  --sidebar-accent-foreground: 0 0% 100%;
-  --sidebar-ring: 190 100% 50%;
-  
+  --sidebar-accent: 190 60% 88%;
+  --sidebar-accent-foreground: 190 100% 20%;
+  --sidebar-ring: 190 100% 35%;
+
   --app-font-sans: 'Inter', sans-serif;
   --app-font-display: 'Orbitron', sans-serif;
   --app-font-serif: Georgia, serif;
   --app-font-mono: Menlo, monospace;
-  
+
   --radius: 0.5rem;
-  --shadow: 0 0 15px rgba(0, 212, 255, 0.3);
-  
+  --shadow: 0 0 15px rgba(0, 150, 180, 0.3);
+
   --opaque-button-border-intensity: 0;
 }
 
