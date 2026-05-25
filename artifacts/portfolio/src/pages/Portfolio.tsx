@@ -246,51 +246,75 @@ function LoadingScreen({ onDone }: { onDone: () => void }) {
 
 function CopyLinkButton() {
   const [copied, setCopied] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const siteUrl = window.location.href;
 
   const handleCopy = () => {
-    navigator.clipboard.writeText(window.location.href).then(() => {
+    navigator.clipboard.writeText(siteUrl).then(() => {
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      setTimeout(() => setCopied(false), 2500);
     });
   };
 
   return (
-    <motion.button
-      onClick={handleCopy}
-      data-testid="button-copy-link"
-      initial={{ opacity: 0, x: 40 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ delay: 1.2, duration: 0.5 }}
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.95 }}
-      className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 bg-background border border-primary/50 text-primary font-mono text-sm tracking-wider shadow-[0_0_20px_rgba(0,212,255,0.2)] hover:shadow-[0_0_30px_rgba(0,212,255,0.5)] hover:bg-primary/10 transition-all duration-300"
-    >
-      <AnimatePresence mode="wait">
-        {copied ? (
-          <motion.span
-            key="check"
-            initial={{ opacity: 0, scale: 0.5 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.5 }}
-            className="flex items-center gap-2 text-green-400"
+    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-2">
+      {/* URL tooltip */}
+      <AnimatePresence>
+        {(hovered || copied) && (
+          <motion.div
+            key="tooltip"
+            initial={{ opacity: 0, y: 8, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 8, scale: 0.95 }}
+            transition={{ duration: 0.2 }}
+            className="bg-background border border-primary/50 px-3 py-2 shadow-[0_0_20px_rgba(0,212,255,0.2)] max-w-[260px]"
           >
-            <Check className="w-4 h-4" />
-            Copied!
-          </motion.span>
-        ) : (
-          <motion.span
-            key="copy"
-            initial={{ opacity: 0, scale: 0.5 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.5 }}
-            className="flex items-center gap-2"
-          >
-            <Copy className="w-4 h-4" />
-            Copy Link
-          </motion.span>
+            <p className="font-mono text-[10px] text-muted-foreground mb-0.5 uppercase tracking-wider">Your Website Link</p>
+            <p className="font-mono text-xs text-primary break-all leading-snug">{siteUrl}</p>
+          </motion.div>
         )}
       </AnimatePresence>
-    </motion.button>
+
+      {/* Button */}
+      <motion.button
+        onClick={handleCopy}
+        onHoverStart={() => setHovered(true)}
+        onHoverEnd={() => setHovered(false)}
+        data-testid="button-copy-link"
+        initial={{ opacity: 0, x: 40 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ delay: 1.2, duration: 0.5 }}
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.95 }}
+        className="flex items-center gap-2 px-4 py-3 bg-background border border-primary/50 text-primary font-mono text-sm tracking-wider shadow-[0_0_20px_rgba(0,212,255,0.2)] hover:shadow-[0_0_30px_rgba(0,212,255,0.5)] hover:bg-primary/10 transition-all duration-300"
+      >
+        <AnimatePresence mode="wait">
+          {copied ? (
+            <motion.span
+              key="check"
+              initial={{ opacity: 0, scale: 0.5 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.5 }}
+              className="flex items-center gap-2 text-green-400"
+            >
+              <Check className="w-4 h-4" />
+              Copied!
+            </motion.span>
+          ) : (
+            <motion.span
+              key="copy"
+              initial={{ opacity: 0, scale: 0.5 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.5 }}
+              className="flex items-center gap-2"
+            >
+              <Copy className="w-4 h-4" />
+              Copy Link
+            </motion.span>
+          )}
+        </AnimatePresence>
+      </motion.button>
+    </div>
   );
 }
 
