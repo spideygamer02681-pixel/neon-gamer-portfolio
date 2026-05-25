@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
-import { Gamepad2, Code2, Monitor, Mail, Send, Terminal, Cpu, Menu, X, ChevronRight, ExternalLink, Copy, Check, ArrowUp, Sun, Moon } from "lucide-react";
+import { Gamepad2, Code2, Monitor, Mail, Send, Terminal, Cpu, Menu, X, ChevronRight, ExternalLink, Copy, Check, ArrowUp, Sun, Moon, Trophy, Zap, Clock, Palette, Star, Rocket } from "lucide-react";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { SiGithub, SiInstagram, SiGmail } from "react-icons/si";
@@ -40,6 +40,69 @@ const projects = [
     description: "A cinematic login interface designed for an elite gaming client. Glassmorphism meets neon aesthetics.",
     tags: ["HTML", "CSS"],
     number: "03",
+  },
+];
+
+const achievements = [
+  {
+    icon: <Trophy className="w-7 h-7" />,
+    title: "Code Warrior",
+    stat: "3 Projects Built",
+    desc: "Deployed real-world web projects from scratch",
+    color: "from-yellow-500/20 to-yellow-500/5",
+    border: "hover:border-yellow-400/50",
+    glow: "hover:shadow-[0_0_25px_rgba(234,179,8,0.3)]",
+    badge: "GOLD",
+  },
+  {
+    icon: <Zap className="w-7 h-7" />,
+    title: "Speed Learner",
+    stat: "3 Languages",
+    desc: "Mastering HTML, CSS & JavaScript simultaneously",
+    color: "from-primary/20 to-primary/5",
+    border: "hover:border-primary/50",
+    glow: "hover:shadow-[0_0_25px_rgba(0,212,255,0.3)]",
+    badge: "CYBER",
+  },
+  {
+    icon: <Clock className="w-7 h-7" />,
+    title: "Night Owl Coder",
+    stat: "100+ Hours",
+    desc: "Grinding code when the world sleeps",
+    color: "from-purple-500/20 to-purple-500/5",
+    border: "hover:border-purple-400/50",
+    glow: "hover:shadow-[0_0_25px_rgba(168,85,247,0.3)]",
+    badge: "ELITE",
+  },
+  {
+    icon: <Palette className="w-7 h-7" />,
+    title: "Design Ninja",
+    stat: "UI Specialist",
+    desc: "Crafting pixel-perfect interfaces in Figma",
+    color: "from-pink-500/20 to-pink-500/5",
+    border: "hover:border-pink-400/50",
+    glow: "hover:shadow-[0_0_25px_rgba(236,72,153,0.3)]",
+    badge: "RARE",
+  },
+  {
+    icon: <Gamepad2 className="w-7 h-7" />,
+    title: "Gaming Legend",
+    stat: "1000+ Hours",
+    desc: "Elite gamer with an eye for immersive design",
+    color: "from-green-500/20 to-green-500/5",
+    border: "hover:border-green-400/50",
+    glow: "hover:shadow-[0_0_25px_rgba(34,197,94,0.3)]",
+    badge: "LEGEND",
+  },
+  {
+    icon: <Rocket className="w-7 h-7" />,
+    title: "Rising Dev",
+    stat: "Future is Now",
+    desc: "On the path to becoming a full-stack developer",
+    color: "from-orange-500/20 to-orange-500/5",
+    border: "hover:border-orange-400/50",
+    glow: "hover:shadow-[0_0_25px_rgba(249,115,22,0.3)]",
+    badge: "EPIC",
   },
 ];
 
@@ -621,6 +684,85 @@ export default function Portfolio() {
                 </p>
               </div>
             </motion.div>
+          </div>
+        </section>
+
+        {/* Achievements Section */}
+        <section id="achievements" className="py-24 md:py-32 relative z-10 border-t border-border/10">
+          <div className="container mx-auto px-6">
+            <motion.div
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.7 }}
+              className="mb-16 text-center"
+            >
+              <div className="flex items-center gap-4 mb-4 max-w-3xl mx-auto">
+                <div className="h-[2px] flex-1 bg-gradient-to-r from-transparent to-primary/50" />
+                <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground tracking-widest uppercase whitespace-nowrap">
+                  Achievements
+                </h2>
+                <div className="h-[2px] flex-1 bg-gradient-to-l from-transparent to-primary/50" />
+              </div>
+              <p className="text-muted-foreground">Unlocked badges on the journey to greatness</p>
+            </motion.div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+              {achievements.map((a, index) => (
+                <motion.div
+                  key={a.title}
+                  initial={{ opacity: 0, y: 40, scale: 0.95 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  whileHover={{ y: -6, scale: 1.02 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  data-testid={`badge-achievement-${index}`}
+                  className={`group relative bg-card border border-border p-6 overflow-hidden cursor-default transition-all duration-400 ${a.border} ${a.glow}`}
+                >
+                  {/* Animated corner accent */}
+                  <div className={`absolute top-0 left-0 w-0 h-[2px] bg-gradient-to-r ${a.color.replace("/20", "").replace("/5", "")} group-hover:w-full transition-all duration-500`}
+                    style={{ background: "currentColor" }}
+                  />
+                  <div className={`absolute top-0 left-0 w-0 h-[2px] group-hover:w-full transition-all duration-500`}
+                    style={{ background: `linear-gradient(to right, ${a.glow.includes("yellow") ? "#eab308" : a.glow.includes("purple") ? "#a855f7" : a.glow.includes("pink") ? "#ec4899" : a.glow.includes("green") ? "#22c55e" : a.glow.includes("orange") ? "#f97316" : "#00d4ff"}, transparent)` }}
+                  />
+
+                  {/* Background glow blob */}
+                  <div className={`absolute inset-0 bg-gradient-to-br ${a.color} opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
+
+                  {/* Badge pill */}
+                  <div className="relative flex items-center justify-between mb-5">
+                    <div className="p-3 bg-background border border-border/60 group-hover:border-primary/30 transition-colors duration-300">
+                      <div className="text-muted-foreground group-hover:text-primary transition-colors duration-300">
+                        {a.icon}
+                      </div>
+                    </div>
+                    <span className="font-mono text-[10px] tracking-[0.2em] px-2 py-1 border border-border/50 text-muted-foreground/60 group-hover:border-primary/30 group-hover:text-primary/70 transition-all duration-300">
+                      {a.badge}
+                    </span>
+                  </div>
+
+                  {/* Content */}
+                  <div className="relative">
+                    <div className="flex items-center gap-2 mb-1">
+                      <Star className="w-3 h-3 text-primary/50 group-hover:text-primary transition-colors duration-300 fill-current" />
+                      <span className="font-mono text-xs text-primary font-semibold tracking-wide">{a.stat}</span>
+                    </div>
+                    <h3 className="font-display text-base font-bold text-foreground mb-2 group-hover:text-primary transition-colors duration-300 tracking-wide">
+                      {a.title}
+                    </h3>
+                    <p className="text-muted-foreground text-xs leading-relaxed">{a.desc}</p>
+                  </div>
+
+                  {/* Scan line effect */}
+                  <motion.div
+                    className="absolute inset-x-0 h-[1px] bg-primary/20 opacity-0 group-hover:opacity-100"
+                    animate={{ top: ["0%", "100%"] }}
+                    transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+                  />
+                </motion.div>
+              ))}
+            </div>
           </div>
         </section>
 
