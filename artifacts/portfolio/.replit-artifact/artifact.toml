@@ -1,6 +1,6 @@
 kind = "web"
 previewPath = "/"
-title = "Spidey Gamer Portfolio"
+title = "spidey-gamer-portfolio"
 version = "1.0.0"
 id = "artifacts/portfolio"
 router = "path"
