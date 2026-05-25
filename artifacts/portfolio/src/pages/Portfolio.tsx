@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
-import { Gamepad2, Code2, Monitor, Mail, Send, Terminal, Cpu, Menu, X, ChevronRight, ExternalLink, Copy, Check } from "lucide-react";
+import { Gamepad2, Code2, Monitor, Mail, Send, Terminal, Cpu, Menu, X, ChevronRight, ExternalLink, Copy, Check, ArrowUp } from "lucide-react";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { SiGithub, SiInstagram, SiGmail } from "react-icons/si";
@@ -291,6 +291,37 @@ function CopyLinkButton() {
         )}
       </AnimatePresence>
     </motion.button>
+  );
+}
+
+function BackToTop() {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setVisible(window.scrollY > 400);
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <AnimatePresence>
+      {visible && (
+        <motion.button
+          key="back-to-top"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          data-testid="button-back-to-top"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 20 }}
+          whileHover={{ scale: 1.1, y: -3 }}
+          whileTap={{ scale: 0.9 }}
+          transition={{ duration: 0.25 }}
+          className="fixed bottom-6 right-36 z-50 w-12 h-12 flex items-center justify-center bg-background border border-primary/50 text-primary shadow-[0_0_20px_rgba(0,212,255,0.2)] hover:shadow-[0_0_30px_rgba(0,212,255,0.5)] hover:bg-primary/10 transition-colors duration-300"
+        >
+          <ArrowUp className="w-5 h-5" />
+        </motion.button>
+      )}
+    </AnimatePresence>
   );
 }
 
@@ -667,6 +698,7 @@ export default function Portfolio() {
         </section>
 
         <CopyLinkButton />
+        <BackToTop />
 
         {/* Futuristic Footer */}
         <footer className="relative z-10 border-t border-border/20 bg-background overflow-hidden">
