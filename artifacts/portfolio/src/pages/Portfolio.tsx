@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
-import { Gamepad2, Code2, Monitor, Mail, Send, Terminal, Cpu, Menu, X, ChevronRight, ExternalLink, Copy, Check, ArrowUp, Sun, Moon, Trophy, Zap, Clock, Palette, Star, Rocket } from "lucide-react";
+import { Gamepad2, Code2, Monitor, Mail, Send, Terminal, Cpu, Menu, X, ChevronRight, ExternalLink, Copy, Check, ArrowUp, Sun, Moon, Trophy, Zap, Clock, Palette, Star, Rocket, Eye } from "lucide-react";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { SiGithub, SiInstagram, SiGmail } from "react-icons/si";
@@ -425,6 +425,83 @@ function BackToTop() {
         </motion.button>
       )}
     </AnimatePresence>
+  );
+}
+
+function VisitorCounter() {
+  const [count, setCount] = useState<number | null>(null);
+  const [displayCount, setDisplayCount] = useState(0);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    fetch("https://api.counterapi.dev/v1/spidey-gamer-portfolio/visits/up")
+      .then((res) => res.json())
+      .then((data) => setCount(data.count))
+      .catch(() => setError(true));
+  }, []);
+
+  useEffect(() => {
+    if (count === null) return;
+    const duration = 1200;
+    const steps = 40;
+    const increment = count / steps;
+    let current = 0;
+    const timer = setInterval(() => {
+      current += increment;
+      if (current >= count) {
+        setDisplayCount(count);
+        clearInterval(timer);
+      } else {
+        setDisplayCount(Math.floor(current));
+      }
+    }, duration / steps);
+    return () => clearInterval(timer);
+  }, [count]);
+
+  const digits = String(error ? "---" : count === null ? "..." : displayCount).padStart(6, "0");
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6 }}
+      className="flex flex-col items-center gap-3 my-6"
+    >
+      <div className="flex items-center gap-2 text-muted-foreground/50">
+        <Eye className="w-3.5 h-3.5" />
+        <span className="font-mono text-[10px] tracking-[0.25em] uppercase">Total Visitors</span>
+      </div>
+
+      {/* Digit display */}
+      <div className="flex items-center gap-1">
+        {digits.split("").map((d, i) => (
+          <motion.div
+            key={i}
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: i * 0.06 }}
+            className={`w-8 h-10 flex items-center justify-center border font-mono text-lg font-bold tracking-tight
+              ${d === "." || d === "-"
+                ? "border-border/20 text-muted-foreground/30"
+                : "border-primary/30 bg-primary/5 text-primary shadow-[0_0_10px_rgba(0,212,255,0.15)]"
+              }`}
+          >
+            {d}
+          </motion.div>
+        ))}
+      </div>
+
+      {/* Pulsing status dot */}
+      <div className="flex items-center gap-1.5">
+        <motion.div
+          animate={{ opacity: [1, 0.3, 1] }}
+          transition={{ duration: 1.5, repeat: Infinity }}
+          className="w-1.5 h-1.5 rounded-full bg-green-400"
+        />
+        <span className="font-mono text-[10px] text-muted-foreground/30 tracking-wider">LIVE</span>
+      </div>
+    </motion.div>
   );
 }
 
@@ -971,6 +1048,11 @@ export default function Portfolio() {
                   <SiGmail className="w-4 h-4" />
                 </a>
               </div>
+            </div>
+
+            {/* Visitor Counter */}
+            <div className="border-t border-border/10 pt-6">
+              <VisitorCounter />
             </div>
 
             {/* Bottom status bar */}
