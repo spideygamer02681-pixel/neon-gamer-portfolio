@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { SiGithub, SiInstagram, SiGmail } from "react-icons/si";
 
 const EMAIL = "Spideygamer02681@gmail.com";
-const SITE_URL = "https://spidey-gamer-portfolio.replit.app";
+const SITE_URL = "https://neon-gamer-portfolio--spideygamer0268.replit.app";
 
 const navLinks = [
   { name: "About", href: "#about" },
