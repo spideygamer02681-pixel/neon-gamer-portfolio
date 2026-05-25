@@ -244,6 +244,21 @@ function LoadingScreen({ onDone }: { onDone: () => void }) {
   );
 }
 
+function ScrollProgressBar() {
+  const { scrollYProgress } = useScroll();
+  return (
+    <motion.div
+      style={{ scaleX: scrollYProgress, transformOrigin: "left" }}
+      className="fixed top-0 left-0 right-0 h-[3px] z-[100] bg-primary"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ delay: 1.5 }}
+    >
+      <div className="absolute inset-0 bg-primary blur-[3px] opacity-70" />
+    </motion.div>
+  );
+}
+
 function CopyLinkButton() {
   const [copied, setCopied] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -377,6 +392,7 @@ export default function Portfolio() {
       </AnimatePresence>
 
       <div className="min-h-screen bg-background text-foreground overflow-x-hidden selection:bg-primary selection:text-primary-foreground">
+        <ScrollProgressBar />
         <StarsBackground />
         <MouseGlow />
 
