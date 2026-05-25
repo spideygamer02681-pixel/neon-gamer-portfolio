@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
-import { Gamepad2, Code2, Monitor, Mail, Send, Terminal, Cpu, Menu, X, ChevronRight, ExternalLink } from "lucide-react";
+import { Gamepad2, Code2, Monitor, Mail, Send, Terminal, Cpu, Menu, X, ChevronRight, ExternalLink, Copy, Check } from "lucide-react";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { SiGithub, SiInstagram, SiGmail } from "react-icons/si";
@@ -241,6 +241,56 @@ function LoadingScreen({ onDone }: { onDone: () => void }) {
         ))}
       </motion.div>
     </motion.div>
+  );
+}
+
+function CopyLinkButton() {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(window.location.href).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
+  };
+
+  return (
+    <motion.button
+      onClick={handleCopy}
+      data-testid="button-copy-link"
+      initial={{ opacity: 0, x: 40 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ delay: 1.2, duration: 0.5 }}
+      whileHover={{ scale: 1.05 }}
+      whileTap={{ scale: 0.95 }}
+      className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 bg-background border border-primary/50 text-primary font-mono text-sm tracking-wider shadow-[0_0_20px_rgba(0,212,255,0.2)] hover:shadow-[0_0_30px_rgba(0,212,255,0.5)] hover:bg-primary/10 transition-all duration-300"
+    >
+      <AnimatePresence mode="wait">
+        {copied ? (
+          <motion.span
+            key="check"
+            initial={{ opacity: 0, scale: 0.5 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.5 }}
+            className="flex items-center gap-2 text-green-400"
+          >
+            <Check className="w-4 h-4" />
+            Copied!
+          </motion.span>
+        ) : (
+          <motion.span
+            key="copy"
+            initial={{ opacity: 0, scale: 0.5 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.5 }}
+            className="flex items-center gap-2"
+          >
+            <Copy className="w-4 h-4" />
+            Copy Link
+          </motion.span>
+        )}
+      </AnimatePresence>
+    </motion.button>
   );
 }
 
@@ -615,6 +665,8 @@ export default function Portfolio() {
             </motion.div>
           </div>
         </section>
+
+        <CopyLinkButton />
 
         {/* Futuristic Footer */}
         <footer className="relative z-10 border-t border-border/20 bg-background overflow-hidden">
