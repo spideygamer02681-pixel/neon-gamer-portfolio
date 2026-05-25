@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { SiGithub, SiInstagram, SiGmail } from "react-icons/si";
 
 const EMAIL = "Spideygamer02681@gmail.com";
+const SITE_URL = "https://spidey-gamer-portfolio.replit.app";
 
 const navLinks = [
   { name: "About", href: "#about" },
@@ -262,7 +263,7 @@ function ScrollProgressBar() {
 function CopyLinkButton() {
   const [copied, setCopied] = useState(false);
   const [hovered, setHovered] = useState(false);
-  const siteUrl = window.location.href;
+  const siteUrl = SITE_URL;
 
   const handleCopy = () => {
     navigator.clipboard.writeText(siteUrl).then(() => {
