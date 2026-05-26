@@ -1,6 +1,6 @@
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { Gamepad2, Code2, Monitor, Mail, Send, Terminal, Cpu, Menu, X, ChevronRight, ExternalLink, Copy, Check, ArrowUp, Sun, Moon, Trophy, Zap, Clock, Palette, Star, Rocket, Eye, Download } from "lucide-react";
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback, FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { SiGithub, SiInstagram, SiGmail } from "react-icons/si";
 
@@ -539,6 +539,131 @@ function VisitorCounter() {
 function smoothScrollTo(id: string) {
   const el = document.querySelector(id);
   if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function ContactForm() {
+  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+  const [focused, setFocused] = useState<string | null>(null);
+
+  const validate = () => {
+    const e: Record<string, string> = {};
+    if (!formData.name.trim()) e.name = "Name required";
+    if (!formData.email.trim()) e.email = "Email required";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) e.email = "Invalid email";
+    if (!formData.message.trim()) e.message = "Message required";
+    else if (formData.message.trim().length < 10) e.message = "Too short (min 10 chars)";
+    return e;
+  };
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    const errs = validate();
+    if (Object.keys(errs).length > 0) { setErrors(errs); return; }
+    setErrors({});
+    setStatus("sending");
+    const subject = encodeURIComponent(`Message from ${formData.name} via Portfolio`);
+    const body = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`);
+    setTimeout(() => {
+      window.open(`mailto:${EMAIL}?subject=${subject}&body=${body}`, "_blank");
+      setStatus("sent");
+      setFormData({ name: "", email: "", message: "" });
+    }, 800);
+  };
+
+  const field = (key: keyof typeof formData, label: string, type = "text", rows?: number) => (
+    <div className="relative">
+      <label className={`absolute left-3 font-mono text-xs tracking-widest uppercase transition-all duration-200 pointer-events-none ${
+        focused === key || formData[key]
+          ? "-top-2.5 text-[10px] text-primary bg-card px-1"
+          : "top-3 text-muted-foreground/60"
+      }`}>{label}</label>
+      {rows ? (
+        <textarea
+          rows={rows}
+          value={formData[key]}
+          onChange={(e) => setFormData(p => ({ ...p, [key]: e.target.value }))}
+          onFocus={() => setFocused(key)}
+          onBlur={() => setFocused(null)}
+          className={`w-full bg-background/60 border px-3 pt-4 pb-3 font-mono text-sm text-foreground outline-none resize-none transition-all duration-200 ${
+            errors[key] ? "border-red-500/70" : focused === key ? "border-primary shadow-[0_0_12px_rgba(0,212,255,0.2)]" : "border-border/50 hover:border-border"
+          }`}
+        />
+      ) : (
+        <input
+          type={type}
+          value={formData[key]}
+          onChange={(e) => setFormData(p => ({ ...p, [key]: e.target.value }))}
+          onFocus={() => setFocused(key)}
+          onBlur={() => setFocused(null)}
+          className={`w-full bg-background/60 border px-3 pt-4 pb-2 font-mono text-sm text-foreground outline-none transition-all duration-200 ${
+            errors[key] ? "border-red-500/70" : focused === key ? "border-primary shadow-[0_0_12px_rgba(0,212,255,0.2)]" : "border-border/50 hover:border-border"
+          }`}
+        />
+      )}
+      <AnimatePresence>
+        {errors[key] && (
+          <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
+            className="text-red-400 text-[11px] font-mono mt-1 ml-1">⚠ {errors[key]}</motion.p>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+
+  return (
+    <motion.form
+      onSubmit={handleSubmit}
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6 }}
+      className="bg-card border border-card-border p-8 space-y-6 relative overflow-hidden"
+    >
+      {/* Corner accent */}
+      <div className="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-primary/60" />
+      <div className="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-primary/60" />
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        {field("name", "Your Name")}
+        {field("email", "Your Email", "email")}
+      </div>
+      {field("message", "Your Message", "text", 5)}
+
+      <AnimatePresence mode="wait">
+        {status === "sent" ? (
+          <motion.div
+            key="sent"
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="flex items-center justify-center gap-3 py-4 border border-green-500/40 bg-green-500/10 text-green-400 font-mono text-sm tracking-widest"
+          >
+            <Check className="w-5 h-5" />
+            TRANSMISSION SENT — CHECK YOUR EMAIL APP
+          </motion.div>
+        ) : (
+          <motion.button
+            key="btn"
+            type="submit"
+            disabled={status === "sending"}
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            className="w-full h-14 bg-primary text-primary-foreground font-display text-base tracking-widest uppercase flex items-center justify-center gap-3 hover:bg-primary/90 transition-all duration-300 hover:shadow-[0_0_25px_rgba(0,212,255,0.4)] disabled:opacity-60"
+          >
+            {status === "sending" ? (
+              <>
+                <motion.div animate={{ rotate: 360 }} transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
+                  className="w-4 h-4 border-2 border-primary-foreground/30 border-t-primary-foreground rounded-full" />
+                Sending...
+              </>
+            ) : (
+              <><Send className="w-4 h-4" /> Send Transmission</>
+            )}
+          </motion.button>
+        )}
+      </AnimatePresence>
+    </motion.form>
+  );
 }
 
 export default function Portfolio() {
@@ -1225,11 +1350,14 @@ export default function Portfolio() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7 }}
-              className="max-w-2xl mx-auto text-center"
+              className="max-w-2xl mx-auto"
             >
-              <Mail className="w-12 h-12 text-primary mx-auto mb-6 opacity-80" />
-              <h2 className="font-display text-4xl md:text-5xl font-black text-white tracking-widest uppercase mb-6">Initiate Comms</h2>
-              <p className="text-muted-foreground mb-10 text-lg">Looking for a player two for your next web project? Send a transmission.</p>
+              {/* Heading */}
+              <div className="text-center mb-10">
+                <Mail className="w-12 h-12 text-primary mx-auto mb-6 opacity-80" />
+                <h2 className="font-display text-4xl md:text-5xl font-black text-white tracking-widest uppercase mb-4">Initiate Comms</h2>
+                <p className="text-muted-foreground text-lg">Looking for a player two? Drop a message — I'll respond fast.</p>
+              </div>
 
               {/* Social row */}
               <div className="flex items-center justify-center gap-4 mb-10">
@@ -1254,20 +1382,8 @@ export default function Portfolio() {
                 ))}
               </div>
 
-              <div className="p-1 bg-gradient-to-r from-transparent via-primary/50 to-transparent max-w-md mx-auto skew-x-[-5deg]">
-                <div className="bg-background py-6 px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-                  <span className="font-mono text-primary text-sm skew-x-[5deg] break-all">{EMAIL}</span>
-                  <Button
-                    asChild
-                    variant="outline"
-                    className="border-primary/50 text-primary hover:bg-primary hover:text-primary-foreground skew-x-[5deg] transition-all flex-shrink-0"
-                  >
-                    <a href={`mailto:${EMAIL}`} className="flex items-center gap-2" data-testid="button-send-email">
-                      <Send className="w-4 h-4" /> Send
-                    </a>
-                  </Button>
-                </div>
-              </div>
+              {/* Contact Form */}
+              <ContactForm />
             </motion.div>
           </div>
         </section>
