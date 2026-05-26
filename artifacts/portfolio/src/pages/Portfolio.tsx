@@ -569,6 +569,10 @@ export default function Portfolio() {
             >
               <Terminal className="w-6 h-6" />
               SG
+              <span className="relative flex h-2 w-2 ml-0.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500 shadow-[0_0_5px_rgba(34,197,94,0.9)]"></span>
+              </span>
             </a>
 
             <div className="hidden md:flex items-center gap-8">
@@ -651,9 +655,18 @@ export default function Portfolio() {
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.8, ease: "easeOut" }}
-                className="inline-block mb-6 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/5 backdrop-blur-sm"
+                className="flex items-center justify-center gap-3 mb-6 flex-wrap"
               >
-                <span className="text-primary font-mono text-sm tracking-wider uppercase">Player One Ready</span>
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/5 backdrop-blur-sm">
+                  <span className="text-primary font-mono text-sm tracking-wider uppercase">Player One Ready</span>
+                </div>
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-green-500/40 bg-green-500/10 backdrop-blur-sm shadow-[0_0_12px_rgba(34,197,94,0.2)]">
+                  <span className="relative flex h-2.5 w-2.5">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500 shadow-[0_0_6px_rgba(34,197,94,0.9)]"></span>
+                  </span>
+                  <span className="text-green-400 font-mono text-sm tracking-wider uppercase font-semibold">Currently Online</span>
+                </div>
               </motion.div>
 
               <motion.h1
