@@ -15,11 +15,11 @@ const navLinks = [
 ];
 
 const skills = [
-  { name: "HTML", icon: <Code2 className="w-8 h-8" /> },
-  { name: "CSS", icon: <Monitor className="w-8 h-8" /> },
-  { name: "JavaScript", icon: <Terminal className="w-8 h-8" /> },
-  { name: "UI Design", icon: <Gamepad2 className="w-8 h-8" /> },
-  { name: "Figma", icon: <Cpu className="w-8 h-8" /> },
+  { name: "HTML", icon: <Code2 className="w-8 h-8" />, level: 75, color: "from-orange-400 to-orange-500", label: "Intermediate" },
+  { name: "CSS", icon: <Monitor className="w-8 h-8" />, level: 70, color: "from-blue-400 to-primary", label: "Intermediate" },
+  { name: "JavaScript", icon: <Terminal className="w-8 h-8" />, level: 50, color: "from-yellow-400 to-yellow-500", label: "Learning" },
+  { name: "UI Design", icon: <Gamepad2 className="w-8 h-8" />, level: 80, color: "from-primary to-cyan-300", label: "Advanced" },
+  { name: "Figma", icon: <Cpu className="w-8 h-8" />, level: 65, color: "from-purple-400 to-pink-400", label: "Intermediate" },
 ];
 
 const projects = [
@@ -927,7 +927,8 @@ export default function Portfolio() {
               <p className="text-muted-foreground">My current loadout of technologies</p>
             </motion.div>
 
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 max-w-5xl mx-auto">
+            {/* Icon Cards */}
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 max-w-5xl mx-auto mb-16">
               {skills.map((skill, index) => (
                 <motion.div
                   key={skill.name}
@@ -942,6 +943,57 @@ export default function Portfolio() {
                     {skill.icon}
                   </div>
                   <span className="font-display tracking-wider font-semibold text-sm">{skill.name}</span>
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Progress Bars */}
+            <div className="max-w-3xl mx-auto space-y-6">
+              {skills.map((skill, index) => (
+                <motion.div
+                  key={skill.name + "-bar"}
+                  initial={{ opacity: 0, x: -30 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 0.5, delay: index * 0.12 }}
+                >
+                  <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center gap-2">
+                      <span className="text-muted-foreground/60 w-5 h-5">{skill.icon}</span>
+                      <span className="font-display text-sm font-bold tracking-widest uppercase text-foreground">{skill.name}</span>
+                      <span className={`text-[10px] font-mono tracking-widest uppercase px-2 py-0.5 border ${
+                        skill.label === "Advanced"
+                          ? "border-primary/40 text-primary bg-primary/10"
+                          : skill.label === "Learning"
+                          ? "border-yellow-400/40 text-yellow-400 bg-yellow-400/10"
+                          : "border-border/50 text-muted-foreground bg-background"
+                      }`}>{skill.label}</span>
+                    </div>
+                    <motion.span
+                      className="font-mono text-sm font-bold text-primary"
+                      initial={{ opacity: 0 }}
+                      whileInView={{ opacity: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: index * 0.12 + 0.6 }}
+                    >
+                      {skill.level}%
+                    </motion.span>
+                  </div>
+
+                  {/* Bar track */}
+                  <div className="h-2 w-full bg-border/30 rounded-full overflow-hidden relative">
+                    <div className="absolute inset-0 bg-[linear-gradient(to_right,transparent_0%,rgba(255,255,255,0.03)_50%,transparent_100%)]" />
+                    <motion.div
+                      className={`h-full rounded-full bg-gradient-to-r ${skill.color} relative`}
+                      initial={{ width: "0%" }}
+                      whileInView={{ width: `${skill.level}%` }}
+                      viewport={{ once: true, margin: "-60px" }}
+                      transition={{ duration: 1.2, delay: index * 0.12 + 0.2, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      {/* Glow tip */}
+                      <div className="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-white/80 shadow-[0_0_8px_4px_rgba(255,255,255,0.4)]" />
+                    </motion.div>
+                  </div>
                 </motion.div>
               ))}
             </div>
