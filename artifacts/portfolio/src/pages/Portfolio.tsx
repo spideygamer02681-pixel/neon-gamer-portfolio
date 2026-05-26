@@ -14,6 +14,37 @@ const navLinks = [
   { name: "Contact", href: "#contact" },
 ];
 
+const testimonials = [
+  {
+    name: "Rahul Sharma",
+    role: "Gaming Community Leader",
+    avatar: "RS",
+    color: "from-primary to-cyan-400",
+    quote: "Spidey Gamer ne mera gaming website itna amazing banaya! Dark neon look bilkul waisa tha jo main chahta tha. Kaam bahut fast aur professional tha.",
+  },
+  {
+    name: "Aryan Singh",
+    role: "YouTube Content Creator",
+    avatar: "AS",
+    color: "from-purple-400 to-pink-400",
+    quote: "Maine apna channel ka thumbnail page design karwaya — results dekh ke dang reh gaya! Creativity aur speed dono top level. Highly recommend!",
+  },
+  {
+    name: "Priya Verma",
+    role: "Startup Founder",
+    avatar: "PV",
+    color: "from-yellow-400 to-orange-400",
+    quote: "Our landing page UI was designed by Spidey and it looks absolutely stunning. Very responsive and clean. Our conversion rate increased after the redesign!",
+  },
+  {
+    name: "Dev Patel",
+    role: "Esports Team Captain",
+    avatar: "DP",
+    color: "from-green-400 to-primary",
+    quote: "Ekdum fire design! Our esports team page ka UI level up ho gaya. Login page ka glassmorphism effect toh koi beat nahi kar sakta. 10/10!",
+  },
+];
+
 const skills = [
   { name: "HTML", icon: <Code2 className="w-8 h-8" />, level: 75, color: "from-orange-400 to-orange-500", label: "Intermediate" },
   { name: "CSS", icon: <Monitor className="w-8 h-8" />, level: 70, color: "from-blue-400 to-primary", label: "Intermediate" },
@@ -1115,6 +1146,74 @@ export default function Portfolio() {
                 </motion.div>
               )}
             </AnimatePresence>
+          </div>
+        </section>
+
+        {/* Testimonials Section */}
+        <section id="testimonials" className="py-24 md:py-32 relative z-10 border-t border-border/10 overflow-hidden">
+          <div className="container mx-auto px-6">
+            <motion.div
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.7 }}
+              className="mb-16 text-center"
+            >
+              <div className="flex items-center gap-4 mb-4 max-w-3xl mx-auto">
+                <div className="h-[2px] flex-1 bg-gradient-to-r from-transparent to-primary/50" />
+                <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground tracking-widest uppercase whitespace-nowrap">
+                  Intel Reports
+                </h2>
+                <div className="h-[2px] flex-1 bg-gradient-to-l from-transparent to-primary/50" />
+              </div>
+              <p className="text-muted-foreground">What teammates say after the mission</p>
+            </motion.div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+              {testimonials.map((t, index) => (
+                <motion.div
+                  key={t.name}
+                  initial={{ opacity: 0, y: 40 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  whileHover={{ y: -4, scale: 1.01 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 0.5, delay: index * 0.12 }}
+                  className="group relative bg-card border border-card-border p-7 overflow-hidden"
+                >
+                  {/* Top border glow on hover */}
+                  <div className="absolute top-0 left-0 w-0 h-[2px] bg-primary group-hover:w-full transition-all duration-500" />
+
+                  {/* Quote mark */}
+                  <div className="font-display text-6xl leading-none text-primary/15 group-hover:text-primary/25 transition-colors duration-300 mb-3 select-none">"</div>
+
+                  {/* Quote text */}
+                  <p className="text-muted-foreground text-sm leading-relaxed mb-6 italic">
+                    {t.quote}
+                  </p>
+
+                  {/* Stars */}
+                  <div className="flex gap-1 mb-5">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className="w-3.5 h-3.5 fill-yellow-400 text-yellow-400" />
+                    ))}
+                  </div>
+
+                  {/* Author */}
+                  <div className="flex items-center gap-3">
+                    <div className={`w-10 h-10 rounded-full bg-gradient-to-br ${t.color} flex items-center justify-center font-display text-sm font-black text-background shrink-0`}>
+                      {t.avatar}
+                    </div>
+                    <div>
+                      <div className="font-display text-sm font-bold text-foreground tracking-wide">{t.name}</div>
+                      <div className="text-xs text-muted-foreground/70 tracking-wider">{t.role}</div>
+                    </div>
+                  </div>
+
+                  {/* Corner glow */}
+                  <div className="absolute bottom-0 right-0 w-24 h-24 bg-gradient-to-tl from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-tl-3xl" />
+                </motion.div>
+              ))}
+            </div>
           </div>
         </section>
 
