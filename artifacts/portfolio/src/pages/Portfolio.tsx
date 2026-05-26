@@ -735,6 +735,44 @@ export default function Portfolio() {
           </div>
         </section>
 
+        {/* Hire Me Marquee Banner */}
+        <div className="relative z-10 overflow-hidden py-4 border-y border-primary/30 bg-primary/5 backdrop-blur-sm">
+          <div className="absolute inset-0 bg-gradient-to-r from-background via-transparent to-background z-10 pointer-events-none" />
+          <motion.div
+            className="flex gap-0 whitespace-nowrap"
+            animate={{ x: ["0%", "-50%"] }}
+            transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+          >
+            {[...Array(2)].map((_, outerIdx) => (
+              <div key={outerIdx} className="flex items-center gap-0 shrink-0">
+                {[
+                  { text: "⚡ HIRE ME", accent: true },
+                  { text: "OPEN TO WORK", accent: false },
+                  { text: "🎮 WEB DESIGNER", accent: false },
+                  { text: "UI DEVELOPER", accent: false },
+                  { text: "⚡ HIRE ME", accent: true },
+                  { text: "FREELANCE AVAILABLE", accent: false },
+                  { text: "🚀 LET'S BUILD", accent: false },
+                  { text: "SPIDEY GAMER", accent: false },
+                ].map((item, i) => (
+                  <span key={i} className="flex items-center">
+                    <span
+                      className={`font-display text-sm md:text-base font-bold tracking-[0.3em] uppercase px-8 ${
+                        item.accent
+                          ? "text-primary neon-text drop-shadow-[0_0_12px_rgba(0,212,255,0.9)]"
+                          : "text-muted-foreground/70"
+                      }`}
+                    >
+                      {item.text}
+                    </span>
+                    <span className="text-primary/40 text-xs">◆</span>
+                  </span>
+                ))}
+              </div>
+            ))}
+          </motion.div>
+        </div>
+
         {/* About Section */}
         <section id="about" className="py-24 md:py-32 relative z-10">
           <div className="container mx-auto px-6">
