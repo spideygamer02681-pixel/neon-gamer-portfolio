@@ -514,6 +514,7 @@ export default function Portfolio() {
   const [loaded, setLoaded] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeFilter, setActiveFilter] = useState("All");
   const [isDark, setIsDark] = useState(() => {
     const saved = localStorage.getItem("sg-theme");
     return saved ? saved === "dark" : true;
@@ -955,55 +956,113 @@ export default function Portfolio() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.7 }}
-              className="mb-16 text-center"
+              className="mb-10 text-center"
             >
               <h2 className="font-display text-3xl md:text-4xl font-bold text-white tracking-widest uppercase mb-4">Missions</h2>
               <p className="text-muted-foreground">Recent quests and objectives completed</p>
             </motion.div>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-              {projects.map((project, index) => (
-                <motion.div
-                  key={project.title}
-                  initial={{ opacity: 0, y: 50 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  whileHover={{ y: -6, scale: 1.02 }}
-                  viewport={{ once: true, margin: "-50px" }}
-                  transition={{ duration: 0.5, delay: index * 0.15 }}
-                  data-testid={`card-project-${index}`}
-                  className="group relative bg-card border border-card-border p-8 overflow-hidden cursor-pointer"
-                  style={{ transition: "box-shadow 0.3s ease" }}
+            {/* Filter Buttons */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              className="flex flex-wrap items-center justify-center gap-3 mb-12"
+            >
+              {["All", "HTML", "CSS", "JS", "UI Design", "Figma"].map((filter) => (
+                <motion.button
+                  key={filter}
+                  onClick={() => setActiveFilter(filter)}
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className={`relative px-5 py-2 font-mono text-xs tracking-widest uppercase transition-all duration-300 border ${
+                    activeFilter === filter
+                      ? "border-primary bg-primary/15 text-primary shadow-[0_0_16px_rgba(0,212,255,0.35)]"
+                      : "border-border/40 bg-background/50 text-muted-foreground hover:border-primary/50 hover:text-primary/80"
+                  }`}
                 >
-                  {/* Animated top border */}
-                  <div className="absolute top-0 left-0 w-0 h-[2px] bg-primary group-hover:w-full transition-all duration-500" />
-                  <div className="absolute bottom-0 right-0 w-0 h-[2px] bg-primary group-hover:w-full transition-all duration-500" />
-
-                  {/* Corner glow */}
-                  <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-bl from-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-bl-3xl" />
-
-                  {/* Project number */}
-                  <div className="font-display text-5xl font-black text-primary/10 group-hover:text-primary/20 transition-colors duration-300 mb-4 leading-none">
-                    {project.number}
-                  </div>
-
-                  <h3 className="font-display text-xl font-bold text-white mb-4 group-hover:text-primary transition-colors duration-300">
-                    {project.title}
-                  </h3>
-                  <p className="text-muted-foreground text-sm leading-relaxed mb-8">{project.description}</p>
-
-                  <div className="flex items-center justify-between">
-                    <div className="flex flex-wrap gap-2">
-                      {project.tags.map((tag) => (
-                        <span key={tag} className="text-xs font-mono px-2 py-1 bg-background border border-border/50 text-primary/80">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                    <ExternalLink className="w-4 h-4 text-muted-foreground/40 group-hover:text-primary transition-colors duration-300 flex-shrink-0 ml-2" />
-                  </div>
-                </motion.div>
+                  {activeFilter === filter && (
+                    <motion.span
+                      layoutId="filter-pill"
+                      className="absolute inset-0 border border-primary/60 bg-primary/10"
+                      transition={{ type: "spring", bounce: 0.2, duration: 0.4 }}
+                    />
+                  )}
+                  <span className="relative z-10">{filter}</span>
+                </motion.button>
               ))}
-            </div>
+            </motion.div>
+
+            <AnimatePresence mode="popLayout">
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                {projects
+                  .filter((p) => activeFilter === "All" || p.tags.includes(activeFilter))
+                  .map((project, index) => (
+                    <motion.div
+                      key={project.title}
+                      layout
+                      initial={{ opacity: 0, scale: 0.9, y: 30 }}
+                      animate={{ opacity: 1, scale: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.85, y: -20 }}
+                      whileHover={{ y: -6, scale: 1.02 }}
+                      transition={{ duration: 0.35, delay: index * 0.08 }}
+                      data-testid={`card-project-${index}`}
+                      className="group relative bg-card border border-card-border p-8 overflow-hidden cursor-pointer"
+                    >
+                      {/* Animated top border */}
+                      <div className="absolute top-0 left-0 w-0 h-[2px] bg-primary group-hover:w-full transition-all duration-500" />
+                      <div className="absolute bottom-0 right-0 w-0 h-[2px] bg-primary group-hover:w-full transition-all duration-500" />
+
+                      {/* Corner glow */}
+                      <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-bl from-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-bl-3xl" />
+
+                      {/* Project number */}
+                      <div className="font-display text-5xl font-black text-primary/10 group-hover:text-primary/20 transition-colors duration-300 mb-4 leading-none">
+                        {project.number}
+                      </div>
+
+                      <h3 className="font-display text-xl font-bold text-white mb-4 group-hover:text-primary transition-colors duration-300">
+                        {project.title}
+                      </h3>
+                      <p className="text-muted-foreground text-sm leading-relaxed mb-8">{project.description}</p>
+
+                      <div className="flex items-center justify-between">
+                        <div className="flex flex-wrap gap-2">
+                          {project.tags.map((tag) => (
+                            <span
+                              key={tag}
+                              onClick={(e) => { e.stopPropagation(); setActiveFilter(tag); }}
+                              className={`text-xs font-mono px-2 py-1 border cursor-pointer transition-all duration-200 ${
+                                activeFilter === tag
+                                  ? "bg-primary/20 border-primary/60 text-primary"
+                                  : "bg-background border-border/50 text-primary/80 hover:border-primary/40"
+                              }`}
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                        <ExternalLink className="w-4 h-4 text-muted-foreground/40 group-hover:text-primary transition-colors duration-300 flex-shrink-0 ml-2" />
+                      </div>
+                    </motion.div>
+                  ))}
+              </div>
+            </AnimatePresence>
+
+            {/* No results */}
+            <AnimatePresence>
+              {projects.filter((p) => activeFilter === "All" || p.tags.includes(activeFilter)).length === 0 && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="text-center py-16 text-muted-foreground font-mono text-sm tracking-wider"
+                >
+                  [ NO MISSIONS FOUND FOR "{activeFilter}" ]
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         </section>
 
