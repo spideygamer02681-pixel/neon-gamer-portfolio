@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
-import { Gamepad2, Code2, Monitor, Mail, Send, Terminal, Cpu, Menu, X, ChevronRight, ExternalLink, Copy, Check, ArrowUp, Sun, Moon, Trophy, Zap, Clock, Palette, Star, Rocket, Eye } from "lucide-react";
+import { Gamepad2, Code2, Monitor, Mail, Send, Terminal, Cpu, Menu, X, ChevronRight, ExternalLink, Copy, Check, ArrowUp, Sun, Moon, Trophy, Zap, Clock, Palette, Star, Rocket, Eye, Download } from "lucide-react";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { SiGithub, SiInstagram, SiGmail } from "react-icons/si";
@@ -713,6 +713,24 @@ export default function Portfolio() {
                   >
                     <span className="skew-x-[10deg]">Contact Me</span>
                     <ChevronRight className="w-5 h-5 skew-x-[10deg]" />
+                  </a>
+                </Button>
+
+                <Button
+                  asChild
+                  size="lg"
+                  variant="outline"
+                  className="h-14 px-10 font-display text-lg tracking-wider border-primary/50 text-primary bg-transparent hover:bg-primary/10 hover:border-primary hover:shadow-[0_0_20px_rgba(0,212,255,0.3)] rounded-none skew-x-[-10deg] transition-all duration-300"
+                >
+                  <a
+                    href="/resume.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2"
+                    data-testid="button-download-resume"
+                  >
+                    <Download className="w-5 h-5 skew-x-[10deg]" />
+                    <span className="skew-x-[10deg]">Resume</span>
                   </a>
                 </Button>
 

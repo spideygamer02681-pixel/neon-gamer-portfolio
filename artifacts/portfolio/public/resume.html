@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spidey Gamer — Resume</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #0a0a0f;
+      color: #e2e8f0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+    .page {
+      background: #0f0f1a;
+      border: 1px solid rgba(0,212,255,0.2);
+      box-shadow: 0 0 60px rgba(0,212,255,0.08);
+      max-width: 820px;
+      width: 100%;
+      padding: 48px 52px;
+    }
+    .header {
+      border-bottom: 1px solid rgba(0,212,255,0.2);
+      padding-bottom: 28px;
+      margin-bottom: 28px;
+    }
+    .name {
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #00d4ff;
+      text-shadow: 0 0 20px rgba(0,212,255,0.5);
+    }
+    .title-line {
+      font-size: 14px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-top: 6px;
+    }
+    .contact-row {
+      display: flex;
+      gap: 24px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+    .contact-item {
+      font-size: 13px;
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .contact-item a { color: #00d4ff; text-decoration: none; }
+    .section { margin-bottom: 28px; }
+    .section-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: #00d4ff;
+      border-left: 3px solid #00d4ff;
+      padding-left: 10px;
+      margin-bottom: 16px;
+    }
+    .about-text {
+      font-size: 14px;
+      line-height: 1.8;
+      color: #94a3b8;
+    }
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .skill-tag {
+      padding: 5px 14px;
+      border: 1px solid rgba(0,212,255,0.3);
+      background: rgba(0,212,255,0.05);
+      color: #00d4ff;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .project-item {
+      margin-bottom: 18px;
+      padding: 16px;
+      border: 1px solid rgba(255,255,255,0.06);
+      background: rgba(255,255,255,0.02);
+    }
+    .project-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 5px;
+    }
+    .project-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .project-tag {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #64748b;
+      border: 1px solid #1e293b;
+      padding: 2px 8px;
+    }
+    .project-desc {
+      font-size: 13px;
+      line-height: 1.7;
+      color: #64748b;
+    }
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .achievement-item {
+      padding: 12px 14px;
+      border: 1px solid rgba(255,255,255,0.06);
+      background: rgba(255,255,255,0.02);
+    }
+    .achievement-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+    .achievement-stat {
+      font-size: 11px;
+      color: #00d4ff;
+      margin-top: 3px;
+      letter-spacing: 0.05em;
+    }
+    .print-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 10px 22px;
+      background: #00d4ff;
+      color: #0a0a0f;
+      border: none;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: #00b8d9; }
+    @media print {
+      body { background: white; padding: 0; }
+      .page {
+        background: white;
+        color: #1e293b;
+        border: none;
+        box-shadow: none;
+        max-width: 100%;
+        padding: 32px;
+      }
+      .name { color: #0369a1; text-shadow: none; }
+      .section-title { color: #0369a1; border-color: #0369a1; }
+      .skill-tag { color: #0369a1; border-color: #bae6fd; background: #f0f9ff; }
+      .about-text, .project-desc { color: #475569; }
+      .contact-item { color: #475569; }
+      .contact-item a { color: #0369a1; }
+      .print-btn { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <button class="print-btn" onclick="window.print()">⬇ Save as PDF</button>
+  <div class="page">
+    <div class="header">
+      <div class="name">Spidey Gamer</div>
+      <div class="title-line">Web Designer &amp; UI Developer · Freelance Available</div>
+      <div class="contact-row">
+        <div class="contact-item">📧 <a href="mailto:Spideygamer02681@gmail.com">Spideygamer02681@gmail.com</a></div>
+        <div class="contact-item">🌐 <a href="https://neon-gamer-portfolio--spideygamer0268.replit.app" target="_blank">Portfolio</a></div>
+        <div class="contact-item">📱 Instagram: @spideygamer</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">About</div>
+      <p class="about-text">
+        Passionate web designer and UI developer with a love for gaming aesthetics and modern web experiences.
+        Currently mastering HTML, CSS, and JavaScript while building real-world projects.
+        I blend the immersive aesthetics of virtual worlds with the clean architecture of the modern web.
+        Open to freelance projects, collaborations, and creative opportunities.
+      </p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Skills</div>
+      <div class="skills-grid">
+        <span class="skill-tag">HTML5</span>
+        <span class="skill-tag">CSS3</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">UI Design</span>
+        <span class="skill-tag">Figma</span>
+        <span class="skill-tag">Responsive Design</span>
+        <span class="skill-tag">Animations</span>
+        <span class="skill-tag">Glassmorphism</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Projects</div>
+      <div class="project-item">
+        <div class="project-title">Gaming Website</div>
+        <div class="project-tags">
+          <span class="project-tag">HTML</span>
+          <span class="project-tag">CSS</span>
+          <span class="project-tag">JavaScript</span>
+        </div>
+        <div class="project-desc">A dark-themed gaming hub for tracking scores and connecting with players. Fully responsive UI with animated elements.</div>
+      </div>
+      <div class="project-item">
+        <div class="project-title">Portfolio Website</div>
+        <div class="project-tags">
+          <span class="project-tag">UI Design</span>
+          <span class="project-tag">Figma</span>
+          <span class="project-tag">CSS</span>
+        </div>
+        <div class="project-desc">An electric personal portfolio featuring smooth scroll animations and glowing neon effects. Built for speed and impact.</div>
+      </div>
+      <div class="project-item">
+        <div class="project-title">Login Page UI</div>
+        <div class="project-tags">
+          <span class="project-tag">HTML</span>
+          <span class="project-tag">CSS</span>
+        </div>
+        <div class="project-desc">A cinematic login interface designed for an elite gaming client. Glassmorphism meets neon aesthetics.</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Achievements</div>
+      <div class="achievements-grid">
+        <div class="achievement-item">
+          <div class="achievement-title">Code Warrior</div>
+          <div class="achievement-stat">3 Real-World Projects Built</div>
+        </div>
+        <div class="achievement-item">
+          <div class="achievement-title">Speed Learner</div>
+          <div class="achievement-stat">3 Languages Simultaneously</div>
+        </div>
+        <div class="achievement-item">
+          <div class="achievement-title">Night Owl Coder</div>
+          <div class="achievement-stat">100+ Hours Coding</div>
+        </div>
+        <div class="achievement-item">
+          <div class="achievement-title">Design Ninja</div>
+          <div class="achievement-stat">UI Specialist</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
